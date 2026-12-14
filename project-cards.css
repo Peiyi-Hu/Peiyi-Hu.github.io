@@ -1,0 +1,27 @@
+.dock-cover{background:#241e2a}
+.dock-cover img{width:100%;height:100%;object-fit:contain;transition:transform .4s ease}
+.project-link:hover .dock-cover img{transform:scale(1.025)}
+.is-list .project-link{display:flex;align-items:center;gap:35px}
+.is-list .project-link .art{width:250px;height:170px;flex-shrink:0}
+.is-list .project-link .project-caption{flex:1}
+@media(max-width:600px){.is-list .project-link{gap:16px}.is-list .project-link .art{width:95px;height:100px}.is-list .project-link .project-caption{display:block;padding:0}.is-list .project-link .project-caption p{text-align:left;margin-top:9px}}
+@media(prefers-reduced-motion:reduce){.dock-cover img{transition:none}.project-link:hover .dock-cover img{transform:none}}
+
+.rhapsody-cover{background:#20160f}.rhapsody-cover img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}.project-link:hover .rhapsody-cover img{transform:scale(1.025)}@media(prefers-reduced-motion:reduce){.rhapsody-cover img{transition:none}.project-link:hover .rhapsody-cover img{transform:none}}
+
+/* Consistent landscape covers; no letterboxing or stretched imagery. */
+.project-grid:not(.is-list) .project-link .art{height:auto;aspect-ratio:16/9;background:transparent}
+.project-link .art img{width:100%;height:100%;object-fit:cover;object-position:center}
+
+/* Becoming cover title, set over the bright window area. */
+.becoming-cover{position:relative;overflow:hidden;container-type:inline-size}
+.becoming-cover::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 62% 58% at 0% 0%,rgba(255,255,255,.88) 0%,rgba(255,255,255,.62) 45%,rgba(255,255,255,0) 100%)}
+.becoming-cover .cover-title{position:absolute;left:5.5%;top:7%;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:.5em;color:#0b0b0b;pointer-events:none;font-size:1.9cqw}
+.becoming-cover .cover-bars{display:flex;gap:.35em}
+.becoming-cover .cover-bars i{display:block;height:.45em;width:2.6em;background:#e7422d}
+.becoming-cover .cover-bars i:nth-child(2){background:#2857bb;width:1.6em}
+.becoming-cover .cover-bars i:nth-child(3){background:#f5ca24;width:1em}
+.becoming-cover .cover-title strong{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:5.4em;line-height:.95;letter-spacing:-.04em;font-weight:600;text-shadow:0 0 1px rgba(255,255,255,.9),0 1px 14px rgba(255,255,255,.8)}
+.becoming-cover .cover-title em{font-style:normal;color:#e7422d}
+.becoming-cover .cover-sub{font-family:'DM Sans',system-ui,sans-serif;font-size:.85em;letter-spacing:.14em;text-transform:uppercase;color:#0b0b0b;font-weight:600}
+.is-list .becoming-cover .cover-title,.is-list .becoming-cover::after{display:none}

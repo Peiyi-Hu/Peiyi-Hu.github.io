@@ -1,0 +1,32 @@
+/* P2 Becoming. Scoped under html.enhance-on; the chapter nav keeps its links, text and order. */
+
+/* ---------- Mondrian chapter nav ---------- */
+html.enhance-on .case-nav.enh-mondrian { isolation: isolate; }
+html.enhance-on .enh-mond-link { position: relative; z-index: 0; transition: color .35s var(--enh-ease); }
+/* Each chapter owns a colour block; at rest only a small square of it shows, like a Mondrian panel edge. */
+html.enhance-on .enh-mond-link::before {
+  content: ''; position: absolute; z-index: -1; inset: -8px -10px; background: var(--enh-mond);
+  clip-path: inset(calc(100% - 4px) calc(100% - 14px) 0 0);
+  transition: clip-path .55s var(--enh-ease);
+}
+html.enhance-on .enh-mond-link.is-filled::before { clip-path: inset(0); }
+html.enhance-on .enh-mond-link.is-filled { color: var(--enh-mond-ink); text-decoration: none; }
+/* The partition: a black wall that slides along the nav to the hovered chapter. */
+html.enhance-on .enh-mond-wall {
+  position: absolute; left: 0; top: 0; width: 4px; height: 0; background: #20231f; pointer-events: none;
+  opacity: 0; transition: translate .55s var(--enh-ease), opacity .25s ease, height .3s ease;
+}
+html.enhance-on .enh-mond-wall.is-on { opacity: 1; }
+
+/* ---------- No scroll snapping between chapters (overrides becoming.css at user request) ---------- */
+html.enhance-on.enh-page-becoming { scroll-snap-type: none; }
+html.enhance-on.enh-page-becoming .case-chapter { scroll-snap-align: none; }
+
+/* ---------- Square cursor; its colour follows the chapter (set by becoming.js) ---------- */
+html.enhance-on.enh-mond-cursor .enh-cursor::before { border-radius: 0; left: -5px; top: -5px; width: 10px; height: 10px; transition: transform .35s var(--enh-ease), background-color .45s ease; }
+html.enhance-on.enh-mond-cursor .enh-cursor.is-big::before { transform: scale(7); }
+html.enhance-on.enh-mond-cursor .enh-cursor.is-big.is-press::before { transform: scale(6.3); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.enhance-on .enh-mond-link::before, html.enhance-on .enh-mond-wall { transition: none; }
+}

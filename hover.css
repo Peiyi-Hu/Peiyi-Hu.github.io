@@ -1,0 +1,20 @@
+/* Subtle image feedback; transforms leave the page grid unchanged. */
+.case-gallery button{position:relative;isolation:isolate;overflow:visible}
+.case-gallery button img,.becoming-cover img{transition:transform 420ms cubic-bezier(.2,.7,.2,1),filter 420ms ease;transform-origin:center}
+.case-gallery button::after{content:'Click to enlarge  +';position:absolute;right:14px;bottom:14px;z-index:1;padding:10px 14px;border:1px solid #ffffff99;border-radius:24px;background:#f7f8f5ee;color:#20231f;font-size:13px;font-weight:500;letter-spacing:.1px;line-height:1.2;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity 240ms ease,transform 300ms ease;box-shadow:0 4px 18px #18231818}
+.case-gallery figcaption{transition:color 250ms ease}
+.case-gallery button:focus-visible img{transform:translateY(-3px) scale(1.018);filter:drop-shadow(0 12px 12px #1d30292b)}
+.case-gallery button:focus-visible::after{opacity:1;transform:translateY(0)}
+.case-gallery figure:focus-within figcaption{color:var(--ink)}
+@media(hover:hover) and (pointer:fine){
+ .case-gallery button:hover img{transform:translateY(-3px) scale(1.018);filter:drop-shadow(0 12px 12px #1d30292b)}
+ .case-gallery button:hover::after{opacity:1;transform:translateY(0)}
+ .case-gallery figure:hover figcaption{color:var(--ink)}
+ .project-link:hover .becoming-cover img{transform:scale(1.035);filter:brightness(1.04)}
+}
+.project-link:focus-visible .becoming-cover img{transform:scale(1.035)}
+@media(prefers-reduced-motion:reduce){
+ .case-gallery button img,.case-gallery button::after,.becoming-cover img,.case-gallery figcaption{transition:none}
+ .case-gallery button:hover img,.case-gallery button:focus-visible img,.project-link:hover .becoming-cover img,.project-link:focus-visible .becoming-cover img{transform:none}
+ .case-gallery button::after{transform:none}
+}

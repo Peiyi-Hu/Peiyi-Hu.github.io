@@ -1,0 +1,14 @@
+/* Project cover images keep their native proportions. */
+.case-intro{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:5%;align-items:center;background:var(--paper);isolation:auto}
+.case-intro::before{display:none}
+.case-intro .becoming-hero-copy{min-width:0}
+.case-intro h1,.case-intro .case-theme,.case-intro .case-overview{max-width:100%}
+.case-intro h1{font-size:clamp(52px,5.8vw,100px);line-height:1.08;margin:20px 0}
+.case-intro .case-theme{font-size:clamp(22px,2.2vw,34px);margin-bottom:22px}
+.case-intro .case-overview{gap:14px;padding-top:18px}
+.case-intro .case-overview>p{font-size:15px;line-height:1.55}
+.becoming-hero-art{min-width:0;margin:0;display:flex;align-items:center}
+.becoming-hero-art img{display:block;width:100%;height:auto;object-fit:contain}
+.rhapsody-hero .hero-art img,.dock-hero .dock-key-art img{height:auto;object-fit:contain;background:transparent}
+@media(min-width:960px) and (min-height:560px) and (orientation:landscape){.case-intro{height:calc(100svh - 100px);min-height:0;padding:30px 4vw}.case-intro h1{font-size:clamp(52px,min(5.8vw,11svh),100px);margin:14px 0}.case-intro .case-theme{font-size:clamp(22px,min(2.2vw,3.8svh),34px);margin-bottom:16px}.case-intro .case-overview{gap:10px;padding-top:13px}.becoming-hero-art img{max-height:calc(100svh - 160px)}}
+@media(max-width:959px),(max-height:559px){.case-intro{grid-template-columns:1fr;gap:28px;padding:30px 0 38px;background:var(--paper)}.becoming-hero-art{grid-row:1}.case-intro h1{font-size:clamp(52px,10vw,90px)}.case-intro .case-overview{max-width:65ch}.becoming-hero-art img{max-height:65svh}}

@@ -1,0 +1,116 @@
+/* Interaction layer, P0. Every rule is scoped under html.enhance-on (set by enhance/core.js),
+   and only transform / opacity / clip-path / colour change: the existing layout never moves. */
+html.enhance-on {
+  --enh-klein: #002fa7;
+  --enh-ease: cubic-bezier(.22,1,.36,1);
+  --enh-cursor-bg: var(--enh-klein);
+  --enh-cursor-ink: #f7f8f5;
+}
+html.enhance-on.enh-dark { --enh-cursor-bg: #f5efe3; --enh-cursor-ink: #17130f; }
+html.enhance-on .enh-rel { position: relative; }
+
+/* ---------- P0-2 cursor ---------- */
+html.enhance-on .enh-cursor {
+  position: fixed; left: 0; top: 0; z-index: 2147482000; pointer-events: none;
+  width: 0; height: 0; opacity: 0; transition: opacity .25s ease;
+}
+html.enhance-on .enh-cursor.is-on { opacity: 1; }
+html.enhance-on .enh-cursor.is-hidden { opacity: 0; }
+html.enhance-on .enh-cursor::before {
+  content: ''; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--enh-cursor-bg);
+  transition: transform .45s var(--enh-ease), opacity .2s ease;
+}
+html.enhance-on .enh-cursor.is-big::before { transform: scale(10); }
+html.enhance-on .enh-cursor.is-press::before { transform: scale(.9); transition-duration: .12s; }
+html.enhance-on .enh-cursor.is-big.is-press::before { transform: scale(9); }
+html.enhance-on .enh-cursor-label {
+  position: absolute; left: 0; top: 0; translate: -50% -50%;
+  font: 500 13px/1 'DM Sans', Arial, sans-serif; letter-spacing: .02em; color: var(--enh-cursor-ink);
+  white-space: nowrap; opacity: 0; scale: .6; transition: opacity .25s ease, scale .45s var(--enh-ease);
+}
+html.enhance-on .enh-cursor.is-big .enh-cursor-label { opacity: 1; scale: 1; transition-delay: .06s; }
+
+/* ---------- P0-3 magnetic buttons ---------- */
+html.enhance-on .enh-mag { isolation: isolate; }
+html.enhance-on .enh-fill {
+  position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none;
+}
+html.enhance-on .enh-mag-text .enh-fill { inset: -.4em -.7em; border-radius: 999px; }
+html.enhance-on .enh-fill > i {
+  position: absolute; display: block; border-radius: 50%; background: var(--enh-klein);
+  transform: scale(0); transition: transform .55s var(--enh-ease);
+}
+html.enhance-on .enh-mag.is-filled .enh-fill > i { transform: scale(1); }
+html.enhance-on .enh-mag.is-filled { color: #f7f8f5; }
+html.enhance-on .enh-mag.is-filled * { color: inherit; }
+
+/* ---------- P0-4 navigation roll ---------- */
+html.enhance-on .enh-roll-layer {
+  position: absolute; right: 0; overflow: hidden; pointer-events: none; user-select: none;
+  visibility: hidden; white-space: nowrap;
+}
+html.enhance-on .enh-roll-track { position: absolute; inset: 0; display: block; transition: transform .45s var(--enh-ease); }
+html.enhance-on .enh-roll-copy { position: absolute; left: 0; display: block; white-space: nowrap; }
+html.enhance-on .enh-roll-copy * { line-height: 0; }
+html.enhance-on .enh-roll.is-rolling { color: transparent; }
+html.enhance-on .enh-roll.is-rolling > :not([data-enhance]) { color: transparent; }
+html.enhance-on .enh-roll.is-rolling .enh-roll-layer { visibility: visible; }
+html.enhance-on .enh-roll.is-up .enh-roll-track { transform: translateY(var(--enh-roll-shift, -100%)); }
+
+/* ---------- P0-5 tilt ---------- */
+html.enhance-on .enh-tilt { will-change: transform; transform-style: preserve-3d; }
+html.enhance-on .is-list .enh-tilt { will-change: auto; }
+
+/* ---------- P0-6 index preview ---------- */
+html.enhance-on .enh-preview {
+  position: fixed; left: 0; top: 0; z-index: 2147481000; pointer-events: none;
+  width: 300px; aspect-ratio: 4 / 3; margin: -110px 0 0 28px;
+  opacity: 0; scale: .85; transition: opacity .3s ease, scale .5s var(--enh-ease);
+}
+html.enhance-on .enh-preview.is-on { opacity: 1; scale: 1; }
+html.enhance-on .enh-preview img {
+  width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 4px;
+  box-shadow: 0 18px 48px #0f1a3a33;
+}
+
+/* ---------- P0-7 sticker ---------- */
+html.enhance-on.enh-fine .enh-sticker { cursor: grab; user-select: none; touch-action: none; z-index: 2; }
+html.enhance-on.enh-fine .enh-sticker.is-dragging { cursor: grabbing; }
+
+/* ---------- P0-9 reveal ---------- */
+html.enhance-on .enh-rv {
+  translate: 0 100%;
+  clip-path: inset(-.3em -.3em calc(100% + .3em) -.3em);
+  transition: translate .8s var(--enh-ease) var(--enh-rv-delay, 0ms), clip-path .8s var(--enh-ease) var(--enh-rv-delay, 0ms);
+}
+html.enhance-on .enh-rv.enh-rv-in { translate: 0 0; clip-path: inset(-.3em); }
+
+/* ---------- P0-10 Lenis ---------- */
+html.enhance-on.lenis.lenis-smooth { scroll-behavior: auto !important; }
+html.enhance-on.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.enhance-on .enh-cursor, html.enhance-on .enh-preview { display: none; }
+  html.enhance-on .enh-rv { translate: none; clip-path: none; }
+}
+
+/* The monogram mark is a blue dot on every page (user request). */
+html.enhance-on .wordmark .star, html.enhance-on .dock-monogram > span, html.enhance-on .monogram > span { color: #002fa7; }
+html.enhance-on.enh-dark .dock-monogram > span, html.enhance-on.enh-dark .monogram > span { color: #3d6bff; }
+
+/* Notebook reference cards: a short note under each name (user request). Unscoped, so the notes read the same without scripting. */
+.references article > p { margin-top: 14px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+/* Reference images (public domain / openly licensed, credited under each). */
+.references .ref-figure { margin: 18px 0 0; } .references .ref-figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #ece9e1; } .references .ref-figure figcaption { margin-top: 8px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.references .ref-figure figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* Area photos and section figures (user request): reference images replace the geometric room graphics. */
+.room-graphic.has-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.room-graphic.has-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), transparent 45%); }
+.room-graphic.has-photo > span { z-index: 1; }
+.room-copy .room-credit { margin-top: 16px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.section-figure { margin: 28px 0 0; }
+.principles .section-figure { margin-top: 18px; }
+.section-figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #ece9e1; }
+.section-figure figcaption { margin-top: 8px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.room-credit a, .section-figure figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

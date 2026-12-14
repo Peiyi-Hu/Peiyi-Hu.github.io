@@ -1,0 +1,16 @@
+/* Homepage palette: International Klein Blue, with ivory on filled accents. */
+:root{--klein:#002fa7;--lime:var(--klein)}
+::selection{background:var(--klein);color:#fff}
+button:focus-visible,a:focus-visible{outline-color:var(--klein)}
+.name-dot,.about-star,.star{color:var(--klein)}
+.hero-sticker{background:var(--klein);color:#fff}
+.round-link:hover{background:var(--klein);border-color:var(--klein);color:#fff}
+.view-controls button.active{color:var(--klein)}
+.next-section{background:var(--klein);color:#fff}
+.status{border-color:#ffffff99}
+.book-front{background:#071b58;color:#fff;border-left-color:#173f9d;box-shadow:15px 25px 30px #00113e44}
+.book-back{background:#a8bffc;border-color:#7295ed;box-shadow:15px 25px 30px #00113e44}
+.book-badge{background:#f7f8f5;color:var(--klein)}
+.next-bottom{border-top-color:#ffffff66}
+
+.notebook-link{display:inline-flex;gap:28px;align-items:center;margin-top:26px;padding:12px 0;border-bottom:1px solid #ffffff99;font-size:14px}.notebook-link:hover{border-color:#fff}.portfolio-object:focus-visible{outline-color:#fff}.next-section a:focus-visible{outline-color:#fff}

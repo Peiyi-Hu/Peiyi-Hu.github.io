@@ -1,0 +1,253 @@
+/* P1 Section-house homepage. All rules scoped under html.enhance-on; the house only exists when
+   enhance/section-house.js builds it, and Grid / Index keep their original markup and styles. */
+html.enhance-on {
+  --enh-ink: #20231f;
+  --enh-night: #14161b;
+  --enh-wall: 3px;
+  --enh-tag-w: 250px;
+  --enh-room-h: clamp(190px, 21vw, 300px);
+}
+
+/* ---------- view switching ---------- */
+html.enhance-on .enh-house { display: none; }
+html.enhance-on.enh-view-section .enh-house { display: block; }
+html.enhance-on.enh-view-section #projects { display: none; }
+
+/* ---------- house frame ---------- */
+html.enhance-on .enh-house { position: relative; padding: 8px 0 30px; color: var(--enh-ink); }
+html.enhance-on .enh-house-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #686e65);
+  padding: 0 0 18px 92px;
+}
+html.enhance-on .enh-loops {
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--enh-ink);
+  background: none; border: 1px solid currentColor; border-radius: 999px; padding: 7px 14px; cursor: pointer;
+}
+html.enhance-on .enh-loops:hover { background: var(--enh-klein); border-color: var(--enh-klein); color: #fff; }
+html.enhance-on .enh-loops:focus-visible, html.enhance-on .enh-floors button:focus-visible,
+html.enhance-on .enh-shaft:focus-visible { outline: 2px solid var(--enh-klein); outline-offset: 3px; }
+
+html.enhance-on .enh-house-body { display: grid; grid-template-columns: 52px 40px minmax(0, 1fr); position: relative; }
+
+/* Floor indicator */
+html.enhance-on .enh-floors {
+  position: sticky; top: 110px; align-self: start; display: flex; flex-direction: column; gap: 4px; margin-top: 6px;
+}
+html.enhance-on .enh-floors button {
+  font: 500 13px/1 'DM Sans', Arial, sans-serif; color: var(--muted, #686e65); background: none; border: 0;
+  text-align: left; padding: 9px 4px; cursor: pointer; transition: color .3s ease;
+  position: relative;
+}
+html.enhance-on .enh-floors button::after {
+  content: ''; position: absolute; left: 4px; bottom: 4px; height: 1px; width: 100%; max-width: 22px;
+  background: var(--enh-klein); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--enh-ease);
+}
+html.enhance-on .enh-floors button.is-current { color: var(--enh-klein); }
+html.enhance-on .enh-floors button.is-current::after { transform: scaleX(1); }
+
+/* Index elevator: a shaft beside the stack, with a car that follows the active floor. */
+html.enhance-on .enh-shaft {
+  position: relative; grid-row: 1; grid-column: 2; margin: 0 6px; padding: 0; cursor: pointer;
+  background: repeating-linear-gradient(0deg, transparent 0 22px, #20231f14 22px 23px);
+  border: 1px solid var(--enh-ink); border-width: 0 1px; color: var(--enh-ink);
+}
+html.enhance-on .enh-shaft-label {
+  position: sticky; top: 50%; display: block; writing-mode: vertical-rl; transform: rotate(180deg);
+  font: 500 11px/1 'DM Sans', Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; margin: 20px auto;
+}
+html.enhance-on .enh-car {
+  position: absolute; left: 3px; right: 3px; top: 0; height: 44px; background: var(--enh-klein);
+  transform: translateY(var(--enh-car-y, 0px)); transition: transform .7s var(--enh-ease);
+}
+html.enhance-on .enh-shaft:hover .enh-car, html.enhance-on .enh-shaft:focus-visible .enh-car { background: var(--enh-ink); }
+
+/* ---------- floors ---------- */
+html.enhance-on .enh-stack { grid-column: 3; position: relative; }
+html.enhance-on .enh-floor { position: relative; padding-top: var(--enh-wall); }
+/* Slab: across the room column with a short overhang on both sides. */
+html.enhance-on .enh-floor::before {
+  content: ''; position: absolute; top: 0; left: -14px; width: calc(100% - var(--enh-tag-w) + 28px);
+  height: var(--enh-wall); background: var(--enh-ink);
+}
+html.enhance-on .enh-floor-rf::before { background: repeating-linear-gradient(90deg, var(--enh-ink) 0 10px, transparent 10px 16px); }
+html.enhance-on .enh-floor-1f { padding-bottom: 8px; }
+html.enhance-on .enh-floor-1f::after {
+  content: ''; position: absolute; bottom: 0; left: -22px; width: calc(100% - var(--enh-tag-w) + 44px);
+  height: 8px; background: var(--enh-ink);
+}
+
+html.enhance-on .enh-room {
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--enh-tag-w); color: inherit; text-decoration: none; outline: none;
+}
+html.enhance-on .enh-room-box {
+  position: relative; display: block; aspect-ratio: 16 / 9; max-height: 80svh; overflow: hidden;
+  border-left: var(--enh-wall) solid var(--enh-ink); border-right: var(--enh-wall) solid var(--enh-ink);
+  background: var(--enh-night); transform-origin: 0 0;
+}
+html.enhance-on .enh-floor-rf .enh-room-box {
+  background: transparent; border: 2px dashed var(--enh-ink); border-top: 0;
+}
+html.enhance-on .enh-room-box > img, html.enhance-on .enh-room-box > video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+}
+html.enhance-on .enh-floor-1f .enh-room-box > :is(img, video) { object-position: 50% 30%; }
+/* Rooms show the original cover; the loop fades in over it once it can play. */
+html.enhance-on .enh-room-box > .enh-lines { transition: opacity .6s ease; }
+html.enhance-on .enh-room.is-lit.has-video .enh-lines { opacity: 0; }
+html.enhance-on .enh-floor-code {
+  position: absolute; left: 12px; top: 10px; z-index: 3; font: 500 12px/1 'DM Sans', Arial, sans-serif;
+  letter-spacing: .12em; color: #f5efe3; mix-blend-mode: difference;
+}
+html.enhance-on .enh-floor-rf .enh-floor-code { color: var(--enh-ink); mix-blend-mode: normal; }
+
+/* Caption tag hung outside the wall, with a leader line. */
+html.enhance-on .enh-tag {
+  position: relative; align-self: center; padding: 0 0 0 34px; display: flex; flex-direction: column; gap: 6px;
+  font-size: 12px; line-height: 1.45; color: var(--muted, #686e65);
+}
+html.enhance-on .enh-tag::before {
+  content: ''; position: absolute; left: 0; top: .9em; width: 24px; height: 1px; background: currentColor;
+  transition: width .5s var(--enh-ease), background .3s ease;
+}
+html.enhance-on .enh-tag strong { font-size: 20px; line-height: 1.15; font-weight: 500; letter-spacing: -.4px; color: var(--enh-ink); }
+html.enhance-on .enh-tag strong i { font-family: 'Playfair Display', Georgia, serif; }
+html.enhance-on .enh-tag-year { color: var(--enh-ink); }
+html.enhance-on .enh-room.is-lit .enh-tag::before { background: var(--enh-klein); width: 30px; }
+html.enhance-on .enh-room.is-lit .enh-tag strong { color: var(--enh-klein); }
+html.enhance-on .enh-room:focus-visible .enh-room-box { outline: 3px solid var(--enh-klein); outline-offset: 4px; }
+
+/* Ground line under 1F. */
+html.enhance-on .enh-ground {
+  position: relative; height: 40px; margin: 0 var(--enh-tag-w) 0 -40px;
+  background: repeating-linear-gradient(-45deg, transparent 0 7px, #20231f40 7px 8px) 0 15px / 37px 25px no-repeat;
+}
+html.enhance-on .enh-ground::before {
+  content: ''; position: absolute; left: 0; right: -40px; top: 13px; height: 2px; background: var(--enh-ink);
+}
+html.enhance-on .enh-ground span {
+  position: absolute; right: -40px; top: -6px; translate: 100% 0; padding-left: 10px;
+  font-size: 11px; letter-spacing: .12em; color: var(--muted, #686e65); white-space: nowrap;
+}
+
+/* ---------- lighting effects ---------- */
+html.enhance-on .enh-fx { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+html.enhance-on .enh-room.is-lit .enh-fx { opacity: 1; }
+/* Becoming: red, yellow and blue toy blocks fall into the room (drawn by section-house.js). */
+html.enhance-on .enh-fx-blocks canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* RHAPSODY: the chandelier lights up. */
+html.enhance-on .enh-fx-chandelier { background: radial-gradient(ellipse 38% 60% at 50% 0%, #ffd98ab3 0%, #ffb34d33 45%, transparent 75%); mix-blend-mode: screen; }
+html.enhance-on .enh-fx-chandelier svg { position: absolute; left: 50%; top: 0; width: 72px; translate: -50% 0; }
+html.enhance-on .enh-room.is-lit .enh-fx-chandelier svg { animation: enh-sway 3.2s ease-in-out infinite alternate; transform-origin: 50% 0; }
+@keyframes enh-sway { from { rotate: -2deg; } to { rotate: 2deg; } }
+/* DOCK ZERO: the HUD boots with a flicker. */
+html.enhance-on .enh-fx-hud {
+  background: repeating-linear-gradient(0deg, #ffffff0f 0 1px, transparent 1px 4px);
+  border: 1px solid transparent;
+}
+html.enhance-on .enh-fx-hud i {
+  position: absolute; width: 22px; height: 22px; border: 2px solid #f7db31;
+}
+html.enhance-on .enh-fx-hud i:nth-child(1) { left: 12px; top: 12px; border-width: 2px 0 0 2px; }
+html.enhance-on .enh-fx-hud i:nth-child(2) { right: 12px; top: 12px; border-width: 2px 2px 0 0; }
+html.enhance-on .enh-fx-hud i:nth-child(3) { left: 12px; bottom: 12px; border-width: 0 0 2px 2px; }
+html.enhance-on .enh-fx-hud i:nth-child(4) { right: 12px; bottom: 12px; border-width: 0 2px 2px 0; }
+html.enhance-on .enh-fx-hud b {
+  position: absolute; right: 44px; top: 14px; font: 600 11px/1 'DM Sans', Arial, sans-serif; letter-spacing: .2em; color: #f7db31;
+}
+html.enhance-on .enh-room.is-lit .enh-fx-hud { animation: enh-boot .7s steps(1) both; }
+@keyframes enh-boot { 0% { opacity: 0; } 15% { opacity: 1; } 25% { opacity: .1; } 40% { opacity: 1; } 50% { opacity: .3; } 62%, 100% { opacity: 1; } }
+
+/* RF: scaffolding builds up as the house scrolls into view. */
+html.enhance-on .enh-scaffold {
+  position: absolute; inset: 0; width: 100%; height: 100%; color: var(--enh-ink);
+  clip-path: inset(calc((1 - var(--enh-build, 0)) * 100%) 0 0 0);
+}
+html.enhance-on .enh-rf-note {
+  position: absolute; right: 14px; bottom: 12px; z-index: 2; padding: 6px 10px; border: 1px dashed var(--enh-ink);
+  background: #f7f8f5; font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+}
+html.enhance-on .enh-floor-rf .enh-room.is-lit .enh-room-box { border-color: var(--enh-klein); }
+html.enhance-on .enh-floor-rf .enh-room.is-lit .enh-scaffold { color: var(--enh-klein); }
+
+/* Push-in before leaving for a project. */
+html.enhance-on .enh-room.is-zooming .enh-room-box {
+  z-index: 60; transition: transform .6s var(--enh-ease); box-shadow: 0 0 0 100vmax #f7f8f5;
+}
+
+/* ---------- hero ---------- */
+html.enhance-on .enh-isolate { isolation: isolate; }
+html.enhance-on .enh-hero-lines {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; color: var(--enh-ink); opacity: 0;
+  -webkit-mask-image: radial-gradient(circle 190px at var(--enh-mx, -999px) var(--enh-my, -999px), #000 0%, #0008 45%, transparent 100%);
+  mask-image: radial-gradient(circle 190px at var(--enh-mx, -999px) var(--enh-my, -999px), #000 0%, #0008 45%, transparent 100%);
+  transition: opacity .5s ease;
+}
+html.enhance-on .enh-hero-lines.is-on { opacity: .55; }
+html.enhance-on .enh-hero-lines svg { position: absolute; right: 3%; bottom: 0; height: 92%; width: auto; max-width: 70%; }
+
+html.enhance-on.enh-name-draw #name {
+  color: transparent; -webkit-text-stroke: 1px var(--enh-ink);
+  background: linear-gradient(90deg, var(--enh-ink) 0 50%, transparent 50% 100%) 100% 0 / 200% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  animation: enh-name-fill .8s var(--enh-ease) .2s forwards;
+}
+@keyframes enh-name-fill { to { background-position: 0 0; } }
+
+/* ---------- #next scaffolding ---------- */
+html.enhance-on .enh-next-scaffold {
+  position: absolute; right: 0; bottom: 0; width: min(46%, 640px); height: 100%; z-index: -1; pointer-events: none;
+  color: #ffffff; opacity: .2;
+}
+html.enhance-on .enh-next-scaffold svg {
+  width: 100%; height: 100%; display: block;
+  clip-path: inset(calc((1 - var(--enh-build, 0)) * 100%) 0 0 0);
+}
+
+/* ---------- mobile: one column of room cards ---------- */
+@media (max-width: 760px) {
+  html.enhance-on .enh-house-bar { padding-left: 0; }
+  html.enhance-on .enh-house-body { grid-template-columns: minmax(0, 1fr); }
+  html.enhance-on .enh-floors { display: none; }
+  html.enhance-on .enh-shaft {
+    grid-row: auto; grid-column: 1; margin: 0 0 18px; height: 44px; border-width: 1px; background: none;
+  }
+  html.enhance-on .enh-shaft-label { position: static; writing-mode: horizontal-tb; transform: none; margin: 0; }
+  html.enhance-on .enh-car { display: none; }
+  html.enhance-on .enh-stack { grid-column: 1; }
+  html.enhance-on .enh-floor { padding: 0 0 26px; }
+  html.enhance-on .enh-room { grid-template-columns: minmax(0, 1fr); }
+  html.enhance-on .enh-floor::before, html.enhance-on .enh-floor-1f::after { display: none; }
+  html.enhance-on .enh-room-box { aspect-ratio: 16 / 9; border-width: 0; }
+  html.enhance-on .enh-floor-rf .enh-room-box { border-width: 2px; border-style: dashed; }
+  html.enhance-on .enh-tag { padding: 14px 0 0; }
+  html.enhance-on .enh-tag::before { display: none; }
+  html.enhance-on .enh-ground { margin: 0 0 22px; height: 26px; background-position: 0 14px; }
+  html.enhance-on .enh-ground::before { right: 0; }
+  html.enhance-on .enh-ground::after { display: none; }
+  html.enhance-on .enh-ground span { right: 0; translate: 0 0; top: -4px; background: var(--paper, #f7f8f5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.enhance-on .enh-room.is-lit .enh-fx-hud,
+  html.enhance-on .enh-room.is-lit .enh-fx-chandelier svg { animation: none; }
+  html.enhance-on .enh-scaffold, html.enhance-on .enh-next-scaffold svg { clip-path: none; }
+  html.enhance-on .enh-car { transition: none; }
+}
+
+/* Compact hero (user request): a smaller "Peiyi Hu.", with Explore and the sticker beside its last line
+   instead of on a row of their own. Not scoped to html.enhance-on: it applies with or without
+   scripting, since this file is linked from index.html itself. */
+.hero > #name { font-size: clamp(56px, 9vw, 150px); line-height: 1.05; margin-top: 28px; margin-bottom: 0; }
+.hero > .hero-bottom { margin-top: -100px; pointer-events: none; }
+.hero > .hero-bottom > .round-link { pointer-events: auto; }
+.hero > .hero-sticker { top: auto; bottom: 54px; right: calc(4% + 132px); }
+@media (max-width: 900px) {
+  .hero > .hero-bottom { margin-top: -78px; }
+  .hero > .hero-sticker { right: calc(4% + 100px); }
+}
+@media (max-width: 600px) {
+  .hero > #name { font-size: 13vw; margin-top: 18px; }
+  .hero > .hero-bottom { margin-top: -75px; }
+  .hero > .hero-sticker { bottom: 45px; right: calc(6% + 88px); }
+}

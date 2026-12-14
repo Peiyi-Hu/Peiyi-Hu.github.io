@@ -1,0 +1,11 @@
+.life-stage-chapter .chapter-heading .eyebrow{font-size:12px;letter-spacing:1px;color:var(--muted)}
+.life-stage-chapter .chapter-heading p+p{margin-top:16px}
+@media(min-width:960px) and (min-height:560px) and (orientation:landscape){
+ .life-stage-chapter .chapter-heading{gap:18px}
+ .life-stage-chapter .chapter-heading p{font-size:16px;line-height:1.55}
+ .life-stage-chapter .chapter-heading p+p{margin-top:0}
+ .life-stage-chapter .chapter-heading h2{font-size:clamp(28px,min(3vw,5.4svh),48px)}
+ .gallery-triptych{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ .gallery-triptych>figure:first-child{grid-column:1 / -1}
+}
+@media(max-width:959px){.life-stage-chapter .chapter-heading .eyebrow{display:block;grid-column:1/-1}.life-stage-chapter .chapter-heading>p+p{margin-top:0}}

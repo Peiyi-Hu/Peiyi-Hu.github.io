@@ -1,0 +1,23 @@
+/* P0-8 Page transitions. Cross-document View Transitions are not used: they held the next page's
+   first paint for up to 4 s (and skipped the #work jump), so the way home is the curtain alone. */
+
+/* Curtain (injected by transitions.js). */
+html.enhance-on .enh-curtain {
+  position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
+  display: grid; place-content: center; justify-items: center; gap: 14px;
+  background: #002fa7; color: #f7f8f5;
+  transform: translateY(100%);
+  transition: transform .6s cubic-bezier(.22,1,.36,1);
+}
+html.enhance-on .enh-curtain.is-covering { transform: translateY(0); }
+html.enhance-on .enh-curtain.is-instant { transition: none; }
+html.enhance-on .enh-curtain.is-leaving { transform: translateY(-100%); transition-duration: .75s; }
+html.enhance-on .enh-curtain.is-fade { transform: none; opacity: 0; animation: enh-fade-in .2s ease forwards; }
+@keyframes enh-fade-in { to { opacity: 1; } }
+html.enhance-on .enh-curtain-num {
+  font-family: 'Playfair Display', Georgia, serif; font-size: clamp(88px, 16vw, 220px);
+  line-height: .9; letter-spacing: -.04em;
+}
+html.enhance-on .enh-curtain-sub {
+  font-family: 'DM Sans', Arial, sans-serif; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: .8;
+}

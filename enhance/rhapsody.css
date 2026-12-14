@@ -1,0 +1,44 @@
+/* P2 RHAPSODY de JUAN. Scoped under html.enhance-on; gold and ink are the page's own. */
+
+/* ---------- viewpoint picker ---------- */
+html.enhance-on .enh-vp {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 22px 0 0;
+}
+html.enhance-on .enh-vp-k { flex-basis: 100%; font-size: 13px; color: var(--muted, #bdb3a5); }
+html.enhance-on .enh-vp-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px 6px 10px;
+  border: 1px solid var(--line, #4a3b2a); border-radius: 26px; background: transparent; color: var(--ink, #f5ead9);
+  font: 15px/1 Georgia, serif; cursor: pointer; transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+html.enhance-on .enh-vp-btn svg { width: 26px; height: 26px; flex: none; color: var(--gold, #d9b86e); }
+html.enhance-on .enh-vp-btn:hover { border-color: var(--gold, #d9b86e); }
+html.enhance-on .enh-vp-btn[aria-pressed="true"] { background: var(--gold, #d9b86e); color: #17130f; border-color: var(--gold, #d9b86e); }
+html.enhance-on .enh-vp-btn[aria-pressed="true"] svg { color: #17130f; }
+html.enhance-on .enh-vp-btn:focus-visible { outline: 2px solid var(--gold, #d9b86e); outline-offset: 3px; }
+
+/* The chosen film lights up; the others step back. No element moves. */
+html.enhance-on .enh-vp-hit, html.enhance-on .enh-vp-dim { transition: opacity .5s var(--enh-ease), filter .5s var(--enh-ease), box-shadow .5s var(--enh-ease); }
+html.enhance-on .enh-vp-dim { opacity: .28; filter: grayscale(.8); }
+html.enhance-on .enh-vp-hit { box-shadow: 0 0 0 2px var(--gold, #d9b86e), 0 0 40px #d9b86e40; }
+html.enhance-on.enh-vp-on.enh-fine body { cursor: var(--enh-vp-cursor, auto); }
+html.enhance-on.enh-vp-on.enh-fine body :is(a, button, video, [role="tab"]) { cursor: var(--enh-vp-cursor, pointer); }
+html.enhance-on.enh-vp-on .enh-cursor { display: none; }
+
+/* ---------- compound-eye lens ---------- */
+html.enhance-on .enh-eye {
+  position: fixed; left: 0; top: 0; z-index: 2147480500; pointer-events: none;
+  opacity: 0; transition: opacity .25s ease;
+}
+html.enhance-on .enh-eye.is-on { opacity: 1; }
+
+/* ---------- gilt initials (letter-s.jpg: gold relief on dark wood) ---------- */
+html.enhance-on .enh-initial::first-letter {
+  color: transparent;
+  background: linear-gradient(170deg, #f6e2a4 0%, #d9b86e 38%, #a27b35 70%, #e9cf8a 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-stroke: .6px #3b2b16;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.enhance-on .enh-vp-hit, html.enhance-on .enh-vp-dim { transition: none; }
+}

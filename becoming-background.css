@@ -1,0 +1,27 @@
+/* Selected illustration is placed in the hero, keeping the work chapters clear. */
+.case-intro{position:relative;isolation:isolate;background:#fbf8f3;border-bottom:1px solid #dedbd3}
+.case-intro::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fbf8f344 0%,#fbf8f322 34%,transparent 56%);pointer-events:none}
+.case-intro .eyebrow{color:#30332c}
+.case-intro h1{white-space:normal;font-size:clamp(58px,7.5vw,132px);line-height:1.08;letter-spacing:-.065em;max-width:45%;margin:22px 0}
+.case-intro .name-dot{color:#ba3c2e}
+.case-intro .case-theme{font-size:clamp(22px,2.2vw,36px);line-height:1.3;max-width:38%;margin-bottom:28px}
+.case-intro .case-overview{display:flex;flex-direction:column;gap:18px;max-width:36%;padding:18px 0 0;border-top:1px solid #8a8b7c66}
+.case-intro .case-overview>p{font-size:16px;line-height:1.65}
+.case-intro .case-overview dl{font-size:14px}
+.case-intro .case-overview dl>div{justify-content:space-between;gap:12px;padding:9px 0}
+.case-intro .case-overview dd{font-size:13px}
+@media(min-width:960px) and (min-height:560px) and (orientation:landscape){
+ .case-study{padding-top:0;padding-left:4vw;padding-right:4vw}
+ .case-intro{height:calc(100svh - 100px);min-height:0;width:auto;margin-left:-4vw;margin-right:-4vw;padding:clamp(20px,4svh,48px) 4vw;justify-content:center}
+ .case-intro h1{font-size:clamp(58px,min(7.5vw,12svh),132px);margin:16px 0}
+ .case-intro .case-theme{font-size:clamp(20px,min(2.2vw,4svh),36px);margin-bottom:18px}
+ .case-intro .case-overview{gap:12px;padding-top:14px}
+ .case-intro .case-overview>p{font-size:16px;line-height:1.5}
+}
+@media(max-width:959px),(max-height:559px){
+ .case-intro{padding:30px 0 38px;background-size:auto 480px;background-position:65% top;padding-top:500px}
+ .case-intro::before{background:linear-gradient(0deg,#fbf8f3 0%,#fbf8f3 48%,transparent 65%)}
+ .case-intro h1,.case-intro .case-theme,.case-intro .case-overview{max-width:100%}
+ .case-intro h1{font-size:clamp(58px,12vw,105px)}
+ .case-intro .case-theme{font-size:29px}
+}
