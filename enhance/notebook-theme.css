@@ -95,7 +95,7 @@ html.enhance-on .enh-cursor-label { font-family: var(--serif); font-style: itali
 /* Worlding Models / Chronotope / Agenda / Method (user request): one layout for all four,
    heading and picture on the left, text on the right; short sections are not stretched to a full screen. */
 .board.proposal-board { min-height: 0 !important; align-items: start; padding: 70px 0; }
-.board#concept { align-items: start; }
+.board#concept { align-items: center; }
 .proposal-board .heading > h2 { margin-bottom: 0; }
 .proposal-board .proposal-lead { font-size: 22px; line-height: 1.45; color: var(--ink); margin-bottom: 26px; }
 .proposal-ledger { margin: 0; border-top: 3px double var(--blue); }
@@ -115,3 +115,5 @@ html.enhance-on .enh-cursor-label { font-family: var(--serif); font-style: itali
   .proposal-ideas { grid-template-columns: 1fr; }
   .proposal-board .proposal-lead { font-size: 18px; }
 }
+.board#concept .proposal-ledger { margin: 8px 0 0; }
+.board#concept blockquote { margin-top: 30px; }
