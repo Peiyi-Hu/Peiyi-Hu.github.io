@@ -109,14 +109,9 @@ html.enhance-on .enh-cursor-label { font-family: var(--serif); font-style: itali
 .proposal-skills dd { display: flex; flex-wrap: wrap; gap: 8px; }
 .proposal-skills dd span { padding: 4px 12px; font-size: 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: rgba(247, 238, 219, .6); }
 .proposal-skills dd span.is-new { border-color: var(--blue); color: var(--blue); }
-.proposal-board .figure-tall img { aspect-ratio: 4 / 5; object-position: 50% 78%; }
-.proposal-board .figure-wide { grid-column: 2; margin-top: 4px; }
-.proposal-board .figure-wide img { aspect-ratio: auto; }
 @media (max-width: 760px) {
   .board.proposal-board { padding: 42px 0; }
   .proposal-ledger > div { grid-template-columns: 1fr; gap: 4px; }
   .proposal-ideas { grid-template-columns: 1fr; }
   .proposal-board .proposal-lead { font-size: 18px; }
-  .proposal-board .figure-tall img { aspect-ratio: 4 / 3; }
-  .proposal-board .figure-wide { grid-column: auto; }
 }
